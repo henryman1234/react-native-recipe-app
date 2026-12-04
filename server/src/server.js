@@ -21,7 +21,7 @@ const httpServer = http.createServer(app)
 // Middleware
 app.use(express.json())
 
-app.get("/api/wealth", async (req, res) => {
+app.get("/api/health", async (req, res) => {
     res.send("API FINE")
 })
 
