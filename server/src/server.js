@@ -7,6 +7,7 @@ import { ENV } from "./config/ENV.js"
 import { db } from "./config/db.js"
 import { favouritesTable } from "./db/schema.js"
 import { and, eq } from "drizzle-orm"
+import job from "./config/cron.js"
 
 
 // dotenv
@@ -17,12 +18,14 @@ dotenv.config({
 
 const app = express()
 const httpServer = http.createServer(app)
+if (ENV.NODE_ENV === "production") job.start()
 
 // Middleware
 app.use(express.json())
 
 app.get("/api/health", async (req, res) => {
-    res.send("API FINE")
+    res.send("API FINE CRON")
+    console.log("envoyé chaque 14 minute")
 })
 
 app.post("/api/favourites", async (req, res) => {
